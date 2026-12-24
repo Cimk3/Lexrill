@@ -1,0 +1,21 @@
+Lexrill
+Copyright (C) 2026 Cimk3 and Lexrill contributors
+SPDX-License-Identifier: GPL-3.0-only
+https://github.com/Cimk3/Lexrill
+
+Based on the learning workflow of Qwerty Learner by Kaiyi (RealKai42)
+and contributors. All original rights remain with their respective holders.
+https://github.com/RealKai42/qwerty-learner
+Original license: https://github.com/RealKai42/qwerty-learner/blob/master/LICENSE
+
+2026-12-24 — Cimk3
+Independent Vue 3 implementation with a new interface and branding,
+per-character correction, dictation, sentence practice, review scheduling,
+local progress, imports and backups. Added dictionary preparation, tests,
+Windows launcher, static build scripts and a source link.
+No upstream application code, logo, dictionary or recordings are bundled.
+
+Lexrill is free software under version 3 of the GNU General Public License.
+It is distributed without any warranty, including the implied warranties
+of merchantability or fitness for a particular purpose. See LICENSE for terms.
+Third-party licenses and credits are in notices.txt and data/SOURCES.md.

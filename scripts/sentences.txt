@@ -1,0 +1,81 @@
+Can I get a glass of water?|能给我一杯水吗？
+I'll be there in ten minutes.|我十分钟后到。
+Could you say that again, please?|请你再说一遍好吗？
+Would you like some coffee?|你想喝点咖啡吗？
+Is this seat taken?|这个座位有人吗？
+How was your weekend?|周末过得怎么样？
+It's nice to meet you.|很高兴认识你。
+Let's meet outside the station.|我们在车站外面见吧。
+Do you mind if I open the window?|你介意我把窗户打开吗？
+I didn't catch your name.|我没听清你的名字。
+Which way is the museum?|博物馆怎么走？
+I'll call you when I get home.|到家后我会给你打电话。
+What time does the store close?|这家店几点关门？
+That sounds like a good idea.|这个主意听起来不错。
+I'm running a little late.|我会稍微晚一点到。
+Can we move the meeting to Friday?|我们能把会议改到周五吗？
+Please save me a seat.|请给我留个位子。
+How much is a return ticket?|一张往返票多少钱？
+The next bus is due at six.|下一班公交车六点到。
+It looks like rain.|看起来要下雨了。
+Could we have the bill, please?|麻烦帮我们结账好吗？
+I'd like to try this one on.|我想试穿这一件。
+Take your time. There's no rush.|慢慢来，不着急。
+Let me know if you need a hand.|需要帮忙就告诉我。
+We haven't decided yet.|我们还没决定。
+What do you usually have for lunch?|你午餐通常吃什么？
+I left my keys on the kitchen table.|我把钥匙落在厨房的桌上了。
+Don't forget to bring an umbrella.|别忘了带伞。
+Can you pick me up after work?|下班后你能来接我吗？
+Thanks for letting me know.|谢谢你告诉我。
+The train leaves in half an hour.|火车半小时后开。
+I think we took a wrong turn.|我想我们转错弯了。
+Are you free tomorrow afternoon?|你明天下午有空吗？
+I'd rather walk than take a taxi.|我更愿意走路，不想打车。
+Let's grab a bite before we go.|出发前我们先吃点东西吧。
+Feel free to ask questions.|有问题尽管问。
+The line starts over there.|队伍从那边开始排。
+I'm glad you could make it.|很高兴你能来。
+This is exactly what I need.|这正是我需要的。
+See you on Monday!|周一见！
+#
+Run the tests before you commit.|提交之前先运行测试。
+The server is back online.|服务器已恢复在线。
+Please review my changes.|请检查我的改动。
+Can you reproduce the bug?|你能复现这个问题吗？
+The build failed on Windows.|在 Windows 上构建失败了。
+We need a backup of the database.|我们需要一份数据库备份。
+Check the logs for errors.|检查日志里有没有错误。
+This function returns an empty list.|这个函数返回一个空列表。
+The request timed out.|请求超时了。
+Let's split this file into two modules.|我们把这个文件拆成两个模块吧。
+Please open a new issue.|请新建一个问题单。
+Is this field required?|这个字段是必填的吗？
+The cache is cleared on restart.|重启时会清空缓存。
+Save your work before you close the tab.|关闭标签页前请保存工作进度。
+The queue is full.|队列已满。
+This patch fixes a memory leak.|这个补丁修复了内存泄漏。
+The file is too large to upload.|文件太大，无法上传。
+We can reuse the existing component.|我们可以复用现有组件。
+The changes are ready for review.|改动已经可以评审了。
+Try a different browser.|试试换个浏览器。
+The table needs a primary key.|这张表需要一个主键。
+The new version loads faster.|新版本加载得更快。
+The client sends a JSON object.|客户端发送一个 JSON 对象。
+Add a test for the empty state.|为空状态添加一个测试。
+The app works offline.|这个应用可以离线使用。
+Click the icon to open the menu.|点击图标打开菜单。
+The connection was lost.|连接已断开。
+How much memory does it use?|它占用多少内存？
+Please update the documentation.|请更新文档。
+This method is no longer supported.|这个方法已不再受支持。
+Make sure the file exists.|请确认文件存在。
+We should handle this error here.|我们应该在这里处理这个错误。
+The address is already in use.|这个地址已被占用。
+Switch to the main branch.|切换到主分支。
+The data is stored locally.|数据保存在本地。
+Press Enter to continue.|按回车键继续。
+The page is still loading.|页面还在加载中。
+Let's check the network settings.|我们检查一下网络设置吧。
+The last two tests passed.|最后两项测试通过了。
+The release is scheduled for Tuesday.|计划在周二发布。

@@ -1,0 +1,4 @@
+LICENSE -text
+*.cmd text eol=crlf
+*.json text eol=lf
+public/LICENSE.txt -text
