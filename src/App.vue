@@ -25,6 +25,8 @@ import {
 import { useStudy } from './stores/study'
 import { duration } from './core/statistics'
 import { useSpeech } from './adapters/speech'
+import TouchKeyboard from './components/TouchKeyboard.vue'
+import { touchKeyboard } from './adapters/touchKeyboard'
 import Typing from './components/Typing.vue'
 import Dock from './components/Dock.vue'
 import Panels from './components/Panels.vue'
@@ -162,7 +164,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <Waves />
-  <div class="layout" @pointermove="track" @pointerout="release" @click.self="focus">
+  <div class="layout" :class="{ 'touch-layout': touchKeyboard && s.session && !s.done }" @pointermove="track" @pointerout="release" @click.self="focus">
     <section class="fatal" v-if="s.failure">
       <h1>词库未能加载</h1>
       <p>{{ s.failure }}</p>
@@ -258,7 +260,8 @@ onBeforeUnmount(() => {
           <span><kbd>Enter</kbd> 重听</span><span><kbd>F2</kbd> 释义</span
           ><span><kbd>Esc</kbd> {{ s.paused ? '继续' : '暂停' }}</span>
         </button>
-        <a class="source-link" href="https://github.com/Cimk3/Lexrill/tree/v1.0.0" target="_blank" rel="noopener noreferrer">源码 · GPL-3.0</a>
+        <a class="source-link" href="https://github.com/Cimk3/Lexrill/tree/v1.1.0" target="_blank" rel="noopener noreferrer">源码 · GPL-3.0</a>
+        <TouchKeyboard v-if="touchKeyboard && !s.done" :inert="!!s.panel || !!context || s.loading" @focus="focus" />
       </footer>
       <div
         v-if="context"

@@ -18,6 +18,7 @@ import {
   PhNotebook,
   PhChatCircleText,
 } from '@phosphor-icons/vue'
+import { touchDevice, touchKeyboard, toggleTouchKeyboard } from '../adapters/touchKeyboard'
 import { useStudy, type Panel } from '../stores/study'
 import { duration, stats } from '../core/statistics'
 import { previewImport, customDeck } from '../core/library'
@@ -243,6 +244,10 @@ onMounted(() => modal.value?.showModal())
           </div>
         </template>
         <template v-if="s.panel === 'settings'">
+          <button v-if="touchDevice" class="row" role="switch" :aria-checked="touchKeyboard" @click="toggleTouchKeyboard">
+            内置英文键盘<span class="switch" />
+          </button>
+          <p v-if="touchDevice">关闭后，点按练习单词即可使用系统输入法。</p>
           <div class="row">
             输错时
             <div class="pair" :class="{ second: s.prefs.strategy === 'backspace' }">

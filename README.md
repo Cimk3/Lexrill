@@ -6,9 +6,19 @@
 
 Lexrill 基于 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的学习流程开发。感谢 Kaiyi（RealKai42）和原项目贡献者。界面和 Vue 代码独立编写，采用自有标识，未打包原站代码、Logo、词库或录音。
 
-[下载 v1.0.0 完整源码](https://github.com/Cimk3/Lexrill/archive/refs/tags/v1.0.0.zip) · [GPL-3.0](./LICENSE) · [版权与变更记录](./public/NOTICE.txt)
+[下载 v1.1.0 完整源码](https://github.com/Cimk3/Lexrill/archive/refs/tags/v1.1.0.zip) · [GPL-3.0](./LICENSE) · [版权与变更记录](./public/NOTICE.txt)
+
+## 手机练习
+
+手机端默认显示内置英文键盘，直接点按字母即可开始。按 ↑ 切换下一字母的大小写，按 `123` 输入数字和符号，再按 `#+=` 查看更多符号。短句保留空格和标点，句首需要大写时会预先打开大写键。
+
+在右上角「设置 → 内置英文键盘」中关闭后，点按单词即可使用系统输入法。此选择只保存在当前浏览器，导入词库等表单始终使用系统键盘。
 
 ## 版本与许可
+
+**2026-12-24 · v1.1.0 · Cimk3**
+
+新增触屏专用键盘、手机横屏布局和输入方式开关。练习时可避开系统输入法的自动纠错和联想，保留外接键盘支持。
 
 **2026-12-24 · v1.0.0 · Cimk3**  
 重新设计练习界面和键盘操作，实现整词重打与退格纠错、默写、短句、跨练习错词复习、IndexedDB 断点恢复和备份。新增词库生成与校验、自动化测试、Windows 启动器和静态构建流程。

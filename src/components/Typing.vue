@@ -10,6 +10,7 @@ import {
   PhKeyboard,
   PhCheck,
 } from '@phosphor-icons/vue'
+import { touchKeyboard } from '../adapters/touchKeyboard'
 import { useStudy } from '../stores/study'
 const s = useStudy()
 const props = defineProps<{ ready: boolean; talking: boolean }>()
@@ -35,7 +36,10 @@ function showMeaning() {
 }
 function keydown(e: KeyboardEvent) {
   if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || composing.value || e.keyCode === 229) return
-  if (e.key === 'Backspace') {
+  if (touchKeyboard.value && /^[ -~]$/.test(e.key)) {
+    e.preventDefault()
+    s.input(e.key)
+  } else if (e.key === 'Backspace') {
     e.preventDefault()
     s.input(e.key)
   } else if (e.key === 'Escape') {
@@ -69,7 +73,7 @@ function commit(chars: string) {
 }
 let justComposed = ''
 function ended(e: CompositionEvent) {
-  if (!composing.value || document.activeElement!==field.value) return
+  if (touchKeyboard.value || !composing.value || document.activeElement !== field.value) return
   composing.value = false
   if (field.value) field.value.value = ''
   justComposed = e.data
@@ -80,7 +84,7 @@ function ended(e: CompositionEvent) {
 }
 function typed(e: Event) {
   const ev = e as InputEvent
-  if (ev.isComposing || composing.value) return
+  if (touchKeyboard.value || ev.isComposing || composing.value) return
   const el = e.target as HTMLInputElement
   const chars = ev.data ?? el.value
   el.value = ''
@@ -172,7 +176,8 @@ defineExpose({ focus: returnFocus })
         class="typing-input"
         aria-label="练习输入"
         ref="field"
-        inputmode="text"
+        :inputmode="touchKeyboard ? 'none' : 'text'"
+        :readonly="touchKeyboard"
         autocomplete="off"
         autocapitalize="off"
         autocorrect="off"
@@ -180,7 +185,7 @@ defineExpose({ focus: returnFocus })
         @keydown="keydown"
         @blur="resetIme"
         @input="typed"
-        @compositionstart="composing = true"
+        @compositionstart="composing = !touchKeyboard"
         @compositionend="ended"
       />
       <div

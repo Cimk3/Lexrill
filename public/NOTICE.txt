@@ -8,7 +8,11 @@ and contributors. All original rights remain with their respective holders.
 https://github.com/RealKai42/qwerty-learner
 Original license: https://github.com/RealKai42/qwerty-learner/blob/master/LICENSE
 
-2026-12-24 — Cimk3
+2026-12-24 — Cimk3 (v1.1.0)
+Added a touch keyboard with case and symbol layers, local keyboard preference,
+portrait and landscape layouts, and touch input regression tests.
+
+2026-12-24 — Cimk3 (v1.0.0)
 Independent Vue 3 implementation with a new interface and branding,
 per-character correction, dictation, sentence practice, review scheduling,
 local progress, imports and backups. Added dictionary preparation, tests,
