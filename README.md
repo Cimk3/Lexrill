@@ -1,5 +1,7 @@
 # Lexrill
 
+**[在线练习 · lexrill.pages.dev](https://lexrill.pages.dev/)**
+
 中文界面的英语拼写、听读和键盘训练网站。支持跟打、默写、错词复习和短句练习。Vue 3、TypeScript、Pinia、Vite、原生 CSS。所有运行资源随静态站点分发，无需账号或应用服务器。
 
 Lexrill 基于 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的学习流程开发。感谢 Kaiyi（RealKai42）和原项目贡献者。界面和 Vue 代码独立编写，采用自有标识，未打包原站代码、Logo、词库或录音。
