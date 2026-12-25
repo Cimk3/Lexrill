@@ -1,0 +1,24 @@
+Typewriter sound effects · edited by Cimk3 for Lexrill, 2026-12-25
+Each original is individually marked Creative Commons 0 (CC0 1.0 Universal)
+https://creativecommons.org/publicdomain/zero/1.0/
+Sources are the public MP3 player previews linked on Freesound, not the
+login-only originals. No remote audio is fetched by the application.
+All edits: mono PCM WAV, 24 kHz / 16 bit, peak normalization and short fades.
+
+yottasounds · Typewriter - single key - type 1.wav · CC0 1.0
+https://freesound.org/people/yottasounds/sounds/380138/
+key1.wav: 18–129 ms, high-pass 150 Hz, low-pass 8200 Hz.
+
+yottasounds · Typewriter - single key - type 2.wav · CC0 1.0
+https://freesound.org/people/yottasounds/sounds/380137/
+key2.wav: 18–129 ms, same filtering as key1.
+miss.wav: 24–115 ms, 0.58x pitch/speed, high-pass 68 Hz, low-pass 720/1100 Hz.
+
+yottasounds · Typewriter - single key - type 3.wav · CC0 1.0
+https://freesound.org/people/yottasounds/sounds/380136/
+key3.wav: 18–129 ms, same filtering as key1.
+return.wav: release at 125–222 ms, 0.9x pitch/speed, passband 200–4900 Hz.
+
+khwez · typewriter ending bell · CC0 1.0
+https://freesound.org/people/khwez/sounds/712225/
+bell.wav: 99–655 ms, passband 700–5300 Hz, 310 ms fade-out.

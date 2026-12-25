@@ -18,5 +18,10 @@ for (const [folder, pkg] of Object.entries(lock.packages)) {
 }
 writeFileSync(
   'public/notices.txt',
-  'Lexrill · Third-party notices\n\n' + [...blocks].join('\n\n--------------------------------\n\n') + '\n',
+  'Lexrill · Third-party notices\n\n' +
+    readFileSync('public/sounds/CREDITS.txt', 'utf8').trim().replaceAll('\r\n', '\n') +
+    '\n' +
+    '\n' +
+    [...blocks].join('\n\n--------------------------------\n\n') +
+    '\n',
 )

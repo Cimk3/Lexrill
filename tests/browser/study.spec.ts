@@ -166,7 +166,7 @@ test('input method composition, shortcuts, menu and blur', async ({ page: p }) =
   await word(p).click({ button: 'right' })
   await button(p, '隐藏释义').click()
   await expect(p.locator('.definition')).toHaveCount(0)
-  await p.keyboard.press('F2')
+  await p.keyboard.press('Control+Shift+y')
   await expect(p.locator('.definition')).toBeVisible()
   await type(p, 'o')
   await p.evaluate(() => window.dispatchEvent(new Event('blur')))

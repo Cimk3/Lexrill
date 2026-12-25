@@ -35,7 +35,18 @@ function showMeaning() {
   s.persist()
 }
 function keydown(e: KeyboardEvent) {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || composing.value || e.keyCode === 229) return
+  if (e.metaKey || e.altKey || e.isComposing || composing.value || e.keyCode === 229) return
+  if (e.ctrlKey) {
+    if (!e.shiftKey || !['KeyY','KeyX'].includes(e.code)) return
+    e.preventDefault()
+    if (e.repeat) return
+    if (e.code === 'KeyX') emit('context', window.innerWidth / 2, window.innerHeight / 2)
+    else {
+      s.prefs.showMeaning = !s.prefs.showMeaning
+      s.persist()
+    }
+    return
+  }
   if (touchKeyboard.value && /^[ -~]$/.test(e.key)) {
     e.preventDefault()
     s.input(e.key)
@@ -49,13 +60,7 @@ function keydown(e: KeyboardEvent) {
   } else if (e.key === 'Enter') {
     e.preventDefault()
     if (!e.repeat) emit('read')
-  } else if (e.key === 'F2') {
-    e.preventDefault()
-    if (!e.repeat) {
-      s.prefs.showMeaning = !s.prefs.showMeaning
-      s.persist()
-    }
-  } else if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+  } else if (e.key === 'ContextMenu') {
     e.preventDefault()
     emit('context', window.innerWidth / 2, window.innerHeight / 2)
   }

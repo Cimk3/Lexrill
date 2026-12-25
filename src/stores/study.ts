@@ -3,7 +3,8 @@ import { computed, ref, shallowRef } from 'vue'
 import { catalog, load } from '../adapters/catalog'
 import { Repository } from '../adapters/database'
 import { splitChapter, type Deck, type Header } from '../core/library'
-import { emptyProfile, validateBackup, backup, type Profile } from '../core/profile'
+import { sounds } from '../adapters/sound'
+import { soundDefaults, emptyProfile, validateBackup, backup, type Profile } from '../core/profile'
 import { start, finished, answer, ActiveClock, type Mode, type Session } from '../core/training'
 import { review } from '../core/review'
 import { stats } from '../core/statistics'
@@ -74,7 +75,9 @@ export const useStudy = defineStore('study', () => {
     active.value = clock.running
   }
   function pause() {
+    // Finishing removes the field and triggers blur. Keep the final stroke and bell.
     if (done.value) return
+    sounds.stop()
     paused.value = true
     if (clock.running) {
       tick(true)
@@ -170,6 +173,7 @@ export const useStudy = defineStore('study', () => {
         }
       }
       if (existing) {
+        existing.prefs.sounds ??= soundDefaults()
         if (bank.value.some((h) => existing!.versions[h.id] !== h.version)) {
           data.value = existing
           throw Error('本地记录与内置词库版本不同，请导出备份后使用原版本')
@@ -206,6 +210,13 @@ export const useStudy = defineStore('study', () => {
     errorKey.value = undefined
     const event = answer(s, current.text, key, prefs.value.strategy)
     if (!event) return
+    // A blocked correction clears the fault without deleting a character.
+    if (key !== 'Backspace') {
+      void sounds.play(event.mistake ? 'miss' : 'key', prefs.value.sounds)
+      if (event.complete) void sounds.play('bell', prefs.value.sounds)
+    } else if (event.attempt.cursor < pos) {
+      void sounds.play('return', prefs.value.sounds)
+    }
     if (event.mistake) {
       errorKey.value = { pos, key }
       window.clearTimeout(flash)

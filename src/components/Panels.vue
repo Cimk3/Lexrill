@@ -18,6 +18,7 @@ import {
   PhNotebook,
   PhChatCircleText,
 } from '@phosphor-icons/vue'
+import SoundSettings from './SoundSettings.vue'
 import { touchDevice, touchKeyboard, toggleTouchKeyboard } from '../adapters/touchKeyboard'
 import { useStudy, type Panel } from '../stores/study'
 import { duration, stats } from '../core/statistics'
@@ -293,6 +294,7 @@ onMounted(() => modal.value?.showModal())
                 : '英语语音不可用，请检查浏览器权限或安装系统英语语音包。'
             }}词库音标来自词典，切换口音只改变朗读。
           </p>
+          <SoundSettings />
           <hr />
           <button class="row" @click="s.open('chapters')"><PhShuffle />章节与顺序<PhCaretRight /></button>
           <button class="row" @click="s.open('import')"><PhUploadSimple />导入词库<PhCaretRight /></button>
@@ -426,10 +428,10 @@ river,ˈrɪvə,n.,河流</pre>
             class="row"
             v-for="[key, name] in [
               ['Enter', '重听当前词句'],
-              ['F2', '显示或隐藏释义'],
+              ['Ctrl + Shift + Y', '显示或隐藏释义'],
               ['Esc', '暂停、继续或关闭面板'],
               ['Backspace', '退格纠错'],
-              ['Shift + F10', '打开词条菜单'],
+              ['Ctrl + Shift + X', '打开词条菜单'],
               ['Tab', '移动焦点'],
             ]"
             :key="key"
@@ -464,7 +466,7 @@ river,ˈrɪvə,n.,河流</pre>
           </p>
           <a href="./data/SOURCES.md" target="_blank">查看完整来源与处理说明</a>
           <a href="./data/ECDICT-LICENSE.txt" target="_blank">ECDICT · Copyright (c) 2025 Linwei</a>
-          <a href="./notices.txt" target="_blank">字体、图标与依赖许可</a>
+          <a href="./notices.txt" target="_blank">音效、字体、图标与依赖许可</a>
           <h3>本地学习</h3>
           <p>学习记录保存在当前浏览器中，清除站点数据前请备份。发音由浏览器提供，部分系统语音可能联网。</p>
         </template>

@@ -6,7 +6,18 @@ import type { Review } from './review'
 const nat = z.int().nonnegative()
 const identifier = z.string().regex(/^[a-f0-9]{32}$/)
 const size = z.int().min(1).max(200)
+export const soundDefaults = () => ({ enabled: true, volume: 28, key: true, miss: true, bell: true })
+export type SoundPrefs = ReturnType<typeof soundDefaults>
 const settings = z.object({
+  sounds: z
+    .object({
+      enabled: z.boolean(),
+      volume: z.int().min(0).max(100),
+      key: z.boolean(),
+      miss: z.boolean(),
+      bell: z.boolean(),
+    })
+    .default(soundDefaults),
   theme: z.enum(['light', 'dark']),
   size,
   random: z.boolean(),
@@ -17,6 +28,7 @@ const settings = z.object({
 })
 export function defaults(): z.infer<typeof settings> {
   return {
+    sounds: soundDefaults(),
     theme: 'light',
     size: 20,
     random: false,

@@ -6,7 +6,7 @@
 
 Lexrill 基于 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的学习流程开发。感谢 Kaiyi（RealKai42）和原项目贡献者。界面和 Vue 代码独立编写，采用自有标识，未打包原站代码、Logo、词库或录音。
 
-[下载 v1.1.0 完整源码](https://github.com/Cimk3/Lexrill/archive/refs/tags/v1.1.0.zip) · [GPL-3.0](./LICENSE) · [版权与变更记录](./public/NOTICE.txt)
+[下载 v1.2.0 完整源码](https://github.com/Cimk3/Lexrill/archive/refs/tags/v1.2.0.zip) · [GPL-3.0](./LICENSE) · [版权与变更记录](./public/NOTICE.txt)
 
 ## 手机练习
 
@@ -14,7 +14,15 @@ Lexrill 基于 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的
 
 在右上角「设置 → 内置英文键盘」中关闭后，点按单词即可使用系统输入法。此选择只保存在当前浏览器，导入词库等表单始终使用系统键盘。
 
+## 交互音效
+
+在「设置 → 交互音效」中调节音量（默认 28%），分别开关或预听按键、错误和完成音。实际删除字符时的回弹声跟随按键音。仅完成整词或整句才响铃。朗读时自动降低音效音量，关闭音效不会影响英语朗读。浏览器不支持 Web Audio 或素材加载失败时可继续练习。
+
 ## 版本与许可
+
+**2026-12-25 · v1.2.0 · Cimk3**
+
+新增机械打字机音效和预听设置。切换释义改用 Ctrl+Shift+Y，词条菜单改用 Ctrl+Shift+X。
 
 **2026-12-24 · v1.1.0 · Cimk3**
 
@@ -28,7 +36,7 @@ Lexrill 原创代码、标识及自编教材采用 GNU GPL 第 3 版（GPL-3.0-o
 | 材料 | 来源与使用范围 |
 | --- | --- |
 | 词条、音标和释义 | [ECDICT](./public/data/SOURCES.md)，Copyright (c) 2025 Linwei，附 [MIT 原文](./public/data/ECDICT-LICENSE.txt)。汇编来源无法逐条追溯，详见来源说明。 |
-| 音频 | 无随包录音。Web Speech API 在访问时调用系统或浏览器语音，部分语音需要联网，使用受相应提供方条款约束。 |
+| 音频 | 打字机音效取自 yottasounds 和 khwez 的 CC0 录音，详见[素材及剪辑清单](./public/sounds/CREDITS.txt)。Web Speech API 在访问时调用系统或浏览器语音，部分语音需要联网，使用受相应提供方条款约束。 |
 | 界面图标 | Phosphor Icons Vue 2.2.1，MIT。站点标识为项目自制 SVG。 |
 | 字体 | JetBrains Mono 和 Manrope，SIL OFL 1.1，随站点本地分发。 |
 
@@ -61,12 +69,12 @@ npm.cmd run preview -- --host 127.0.0.1 --port 4173
 1. 顶栏选择词库和章节。每章 1 至 200 条，可选择顺序或章内随机。修改章大小或顺序后使用独立进度，原记录保留。
 2. 用英文输入法直接键入。正确字符变粉，错误显示下划线和错键提示。默认整词重打，可在设置改为退格纠错。短句区分大小写，逐个检查空格和标点。
 3. 章末可进入下一章、默写、重练本章错词或再练一次。点击“错词”进入长期复习。切换词库、模式后可返回原进度。
-4. 点击底部时间或顶部统计图标查看学习记录。词库、设置、备份等面板支持键盘焦点和 Esc 关闭。右击当前词或按 Shift+F10 打开词条菜单。
+4. 点击底部时间或顶部统计图标查看学习记录。词库、设置、备份等面板支持键盘焦点和 Esc 关闭。右击当前词或按 Ctrl+Shift+X 打开词条菜单。
 
 | 操作 | 快捷键 |
 | --- | --- |
 | 重听 | Enter |
-| 隐藏或显示释义 | F2 |
+| 隐藏或显示释义 | Ctrl+Shift+Y |
 | 暂停或继续 | Esc |
 | 退格 | Backspace |
 | 移动焦点 | Tab |

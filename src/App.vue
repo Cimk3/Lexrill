@@ -24,6 +24,7 @@ import {
 } from '@phosphor-icons/vue'
 import { useStudy } from './stores/study'
 import { duration } from './core/statistics'
+import { sounds } from './adapters/sound'
 import { useSpeech } from './adapters/speech'
 import TouchKeyboard from './components/TouchKeyboard.vue'
 import { touchKeyboard } from './adapters/touchKeyboard'
@@ -37,6 +38,9 @@ const s = useStudy()
 const practice = ref<InstanceType<typeof Typing>>()
 const focus = () => nextTick(() => practice.value?.focus())
 const { play, cancel, ready, talking } = useSpeech(s.toast)
+watch(() => [s.prefs.sounds, talking.value] as const, ([prefs, speaking]) => {
+  sounds.mix(prefs, speaking)
+}, {deep:true, immediate:true, flush:'sync'})
 function read() {
   if (s.item) play(s.item.text, s.prefs.accent)
 }
@@ -90,6 +94,7 @@ function fullscreenChanged() {
 }
 function pause() {
   s.pause()
+  if (s.done) sounds.stop()
   cancel()
 }
 function leaving() {
@@ -145,7 +150,9 @@ watch(
   },
 )
 onMounted(() => {
-  s.boot()
+  void s.boot().then(() => {
+    if (s.prefs.sounds.enabled) sounds.preload()
+  })
   s.startHeartbeat()
   window.addEventListener('blur', pause)
   window.addEventListener('pagehide', leaving)
@@ -164,7 +171,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <Waves />
-  <div class="layout" :class="{ 'touch-layout': touchKeyboard && s.session && !s.done }" @pointermove="track" @pointerout="release" @click.self="focus">
+  <div class="layout" :class="{ 'touch-layout': touchKeyboard && s.session && !s.done }" @pointerdown.capture="sounds.unlock()" @pointermove="track" @pointerout="release" @click.self="focus">
     <section class="fatal" v-if="s.failure">
       <h1>词库未能加载</h1>
       <p>{{ s.failure }}</p>
@@ -257,10 +264,10 @@ onBeforeUnmount(() => {
         </div>
         <Dock @focus="focus" />
         <button class="shortcuts" aria-label="查看快捷键" @click="s.open('keys')">
-          <span><kbd>Enter</kbd> 重听</span><span><kbd>F2</kbd> 释义</span
+          <span><kbd>Enter</kbd> 重听</span><span><kbd>Ctrl+Shift+Y</kbd> 释义</span
           ><span><kbd>Esc</kbd> {{ s.paused ? '继续' : '暂停' }}</span>
         </button>
-        <a class="source-link" href="https://github.com/Cimk3/Lexrill/tree/v1.1.0" target="_blank" rel="noopener noreferrer">源码 · GPL-3.0</a>
+        <a class="source-link" href="https://github.com/Cimk3/Lexrill/tree/v1.2.0" target="_blank" rel="noopener noreferrer">源码 · GPL-3.0</a>
         <TouchKeyboard v-if="touchKeyboard && !s.done" :inert="!!s.panel || !!context || s.loading" @focus="focus" />
       </footer>
       <div

@@ -965,7 +965,7 @@ kbd {
     font-size: 21px;
   }
   .shortcuts {
-    gap: 15px;
+    gap: clamp(5px, 2vw, 15px);
   }
   .shortcuts span {
     gap: 5px;
