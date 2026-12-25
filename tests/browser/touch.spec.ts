@@ -65,6 +65,10 @@ test('touch layout keeps keys and prompt in view', async ({ page: p }) => {
       animations: 'disabled',
       fullPage: true,
     })
+    const site = p.getByRole('link', { name: 'Cimk3 个人官网' })
+    await expect(site).toHaveAttribute('href', 'https://cimk3-me.a2034379061.workers.dev/#/')
+    await expect(site).toHaveAttribute('target', '_blank')
+    await expect(site).toBeInViewport({ ratio: 0.95 })
     await expect(button(p, '空格')).toBeInViewport({ ratio: 0.95 })
     expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     await expect(word(p)).toBeInViewport({ratio: 0.95})

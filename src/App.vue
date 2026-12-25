@@ -270,7 +270,11 @@ onBeforeUnmount(() => {
           <span><kbd>Enter</kbd> 重听</span><span><kbd>Ctrl+Shift+Y</kbd> 释义</span
           ><span><kbd>Esc</kbd> {{ s.paused ? '继续' : '暂停' }}</span>
         </button>
-        <a class="source-link" href="https://github.com/Cimk3/Lexrill/tree/v1.3.0" target="_blank" rel="noopener noreferrer">源码 · GPL-3.0</a>
+        <div class="footer-links">
+          <a href="https://cimk3-me.a2034379061.workers.dev/#/" target="_blank" rel="noopener noreferrer">Cimk3 个人官网</a>
+          <span aria-hidden="true">·</span>
+          <a class="source-link" href="https://github.com/Cimk3/Lexrill/tree/v1.3.1" target="_blank" rel="noopener noreferrer">源码 · GPL-3.0</a>
+        </div>
         <TouchKeyboard v-if="touchKeyboard && !s.done" :inert="!!s.panel || !!context || s.loading" @focus="focus" />
       </footer>
       <div

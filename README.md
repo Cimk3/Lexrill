@@ -6,7 +6,7 @@
 
 Lexrill 基于 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的学习流程开发。感谢 Kaiyi（RealKai42）和原项目贡献者。界面和 Vue 代码独立编写，采用自有标识，未打包原站代码、Logo、词库或录音。
 
-[下载 v1.3.0 完整源码](https://github.com/Cimk3/Lexrill/archive/refs/tags/v1.3.0.zip) · [GPL-3.0](./LICENSE) · [版权与变更记录](./public/NOTICE.txt)
+[下载 v1.3.1 完整源码](https://github.com/Cimk3/Lexrill/archive/refs/tags/v1.3.1.zip) · [GPL-3.0](./LICENSE) · [版权与变更记录](./public/NOTICE.txt)
 
 ## 手机练习
 
@@ -19,6 +19,10 @@ Lexrill 基于 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的
 在「设置 → 交互音效」中调节音量（默认 28%），分别开关或预听按键、错误和完成音。实际删除字符时的回弹声跟随按键音。仅完成整词或整句才响铃。朗读时自动降低音效音量，关闭音效不会影响英语朗读。浏览器不支持 Web Audio 或素材加载失败时可继续练习。
 
 ## 版本与许可
+
+**2026-12-25 · v1.3.1 · Cimk3**
+
+页脚新增 [Cimk3 个人官网](https://cimk3-me.a2034379061.workers.dev/#/) 入口。
 
 **2026-12-25 · v1.3.0 · Cimk3**
 

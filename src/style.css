@@ -606,13 +606,25 @@ button[data-magnet] svg {
   color: var(--accent);
   font-weight: 600;
 }
-.source-link {
+.footer-links {
   margin-top: -10px;
   color: var(--muted);
   font-size: 12px;
   text-underline-offset: 3px;
 }
-.source-link:hover {
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  padding-block: 3px;
+}
+.footer-links a:hover {
   color: var(--accent);
 }
 footer {
@@ -1155,7 +1167,7 @@ kbd {
 .touch-layout .shortcuts {
   display: none;
 }
-.touch-layout .source-link {
+.touch-layout .footer-links {
   order: 1;
   margin: -3px 0 0;
   font-size: 11px;
@@ -1267,7 +1279,7 @@ kbd {
   .touch-layout .stats small {
     display: none;
   }
-  .touch-layout .source-link {
+  .touch-layout .footer-links {
     text-align: center;
     grid-column: 1;
     grid-row: 4;
@@ -1317,5 +1329,5 @@ kbd {
   .touch-layout .stage { padding-block: 0; }
   .touch-layout .progress { margin-bottom: 14px; }
   .touch-layout .stats strong { font-size: 14px; }
-  .touch-layout .source-link { margin: 0; }
+  .touch-layout .footer-links { margin: 0; }
 }
