@@ -6,7 +6,7 @@
 
 Lexrill 基于 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的学习流程开发。感谢 Kaiyi（RealKai42）和原项目贡献者。界面和 Vue 代码独立编写，采用自有标识，未打包原站代码、Logo、词库或录音。
 
-[下载 v1.2.0 完整源码](https://github.com/Cimk3/Lexrill/archive/refs/tags/v1.2.0.zip) · [GPL-3.0](./LICENSE) · [版权与变更记录](./public/NOTICE.txt)
+[下载 v1.3.0 完整源码](https://github.com/Cimk3/Lexrill/archive/refs/tags/v1.3.0.zip) · [GPL-3.0](./LICENSE) · [版权与变更记录](./public/NOTICE.txt)
 
 ## 手机练习
 
@@ -19,6 +19,10 @@ Lexrill 基于 [Qwerty Learner](https://github.com/RealKai42/qwerty-learner) 的
 在「设置 → 交互音效」中调节音量（默认 28%），分别开关或预听按键、错误和完成音。实际删除字符时的回弹声跟随按键音。仅完成整词或整句才响铃。朗读时自动降低音效音量，关闭音效不会影响英语朗读。浏览器不支持 Web Audio 或素材加载失败时可继续练习。
 
 ## 版本与许可
+
+**2026-12-25 · v1.3.0 · Cimk3**
+
+在「设置 → 字体风格」中切换默认和衬线模式。衬线模式采用本地加载的 Source Serif 4，中文使用设备可用的宋体或衬线字体。默写保留固定字位，统计数字继续使用等宽字体。字体选择随学习设置保存在本机并纳入备份。
 
 **2026-12-25 · v1.2.0 · Cimk3**
 
@@ -38,7 +42,7 @@ Lexrill 原创代码、标识及自编教材采用 GNU GPL 第 3 版（GPL-3.0-o
 | 词条、音标和释义 | [ECDICT](./public/data/SOURCES.md)，Copyright (c) 2025 Linwei，附 [MIT 原文](./public/data/ECDICT-LICENSE.txt)。汇编来源无法逐条追溯，详见来源说明。 |
 | 音频 | 打字机音效取自 yottasounds 和 khwez 的 CC0 录音，详见[素材及剪辑清单](./public/sounds/CREDITS.txt)。Web Speech API 在访问时调用系统或浏览器语音，部分语音需要联网，使用受相应提供方条款约束。 |
 | 界面图标 | Phosphor Icons Vue 2.2.1，MIT。站点标识为项目自制 SVG。 |
-| 字体 | JetBrains Mono 和 Manrope，SIL OFL 1.1，随站点本地分发。 |
+| 字体 | JetBrains Mono、Manrope 和 Source Serif 4，SIL OFL 1.1，随站点本地分发。 |
 
 [图标、字体与运行依赖的完整声明](./public/notices.txt)由构建脚本按锁文件生成。发布时从对应标签执行 `npm ci` 和 `npm run build`，部署完整 `dist`。发布新版本前同步更新网页底部和 README 的版本链接，并公开对应标签、全部源文件、锁文件及构建脚本。
 

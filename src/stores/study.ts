@@ -173,6 +173,7 @@ export const useStudy = defineStore('study', () => {
         }
       }
       if (existing) {
+        existing.prefs.serif ??= false
         existing.prefs.sounds ??= soundDefaults()
         if (bank.value.some((h) => existing!.versions[h.id] !== h.version)) {
           data.value = existing

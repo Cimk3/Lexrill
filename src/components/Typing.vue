@@ -216,7 +216,7 @@ defineExpose({ focus: returnFocus })
         >
       </div>
       <div class="word-area" :style="wordSize">
-        <h1 class="word" lang="en" :class="{ shaking: !!s.errorKey }" data-testid="word">
+        <h1 class="word" lang="en" :class="{ shaking: !!s.errorKey, recall }" data-testid="word">
           <span
             v-for="(ch, i) in s.item.text.split('')"
             :key="i"

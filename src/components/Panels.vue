@@ -27,6 +27,10 @@ import type { Profile } from '../core/profile'
 import { finished } from '../core/training'
 defineProps<{ speech: boolean }>()
 const s = useStudy()
+function setSerif(enabled: boolean) {
+  s.prefs.serif = enabled
+  s.persist()
+}
 function setAccent(value:'en-US'|'en-GB'){
   s.prefs.accent=value
   s.persist()
@@ -257,6 +261,17 @@ onMounted(() => modal.value?.showModal())
               </button>
               <button :aria-pressed="s.prefs.strategy === 'backspace'" @click="chooseStrategy('backspace')">
                 退格纠错
+              </button>
+            </div>
+          </div>
+          <div class="row">
+            字体风格
+            <div class="pair" :class="{ second: s.prefs.serif }">
+              <button :aria-pressed="!s.prefs.serif" @click="setSerif(false)">
+                <span class="font-sample" aria-hidden="true">Aa</span>默认
+              </button>
+              <button :aria-pressed="s.prefs.serif" @click="setSerif(true)">
+                <span class="font-sample book-type" aria-hidden="true">Aa</span>衬线
               </button>
             </div>
           </div>

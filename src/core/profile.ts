@@ -18,6 +18,7 @@ const settings = z.object({
       bell: z.boolean(),
     })
     .default(soundDefaults),
+  serif: z.boolean().default(false),
   theme: z.enum(['light', 'dark']),
   size,
   random: z.boolean(),
@@ -29,6 +30,7 @@ const settings = z.object({
 export function defaults(): z.infer<typeof settings> {
   return {
     sounds: soundDefaults(),
+    serif: false,
     theme: 'light',
     size: 20,
     random: false,

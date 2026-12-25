@@ -41,6 +41,9 @@ const { play, cancel, ready, talking } = useSpeech(s.toast)
 watch(() => [s.prefs.sounds, talking.value] as const, ([prefs, speaking]) => {
   sounds.mix(prefs, speaking)
 }, {deep:true, immediate:true, flush:'sync'})
+watch(() => s.prefs.serif, (enabled) => {
+  document.documentElement.classList.toggle('serif', enabled)
+}, { immediate: true })
 function read() {
   if (s.item) play(s.item.text, s.prefs.accent)
 }
@@ -267,7 +270,7 @@ onBeforeUnmount(() => {
           <span><kbd>Enter</kbd> 重听</span><span><kbd>Ctrl+Shift+Y</kbd> 释义</span
           ><span><kbd>Esc</kbd> {{ s.paused ? '继续' : '暂停' }}</span>
         </button>
-        <a class="source-link" href="https://github.com/Cimk3/Lexrill/tree/v1.2.0" target="_blank" rel="noopener noreferrer">源码 · GPL-3.0</a>
+        <a class="source-link" href="https://github.com/Cimk3/Lexrill/tree/v1.3.0" target="_blank" rel="noopener noreferrer">源码 · GPL-3.0</a>
         <TouchKeyboard v-if="touchKeyboard && !s.done" :inert="!!s.panel || !!context || s.loading" @focus="focus" />
       </footer>
       <div

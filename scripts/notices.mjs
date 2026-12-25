@@ -19,6 +19,8 @@ for (const [folder, pkg] of Object.entries(lock.packages)) {
 writeFileSync(
   'public/notices.txt',
   'Lexrill · Third-party notices\n\n' +
+  'Source Serif 4 · https://github.com/adobe-fonts/source-serif/blob/release/LICENSE.md\n' +
+  'Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.\n\n' +
     readFileSync('public/sounds/CREDITS.txt', 'utf8').trim().replaceAll('\r\n', '\n') +
     '\n' +
     '\n' +

@@ -8,6 +8,9 @@ and contributors. All original rights remain with their respective holders.
 https://github.com/RealKai42/qwerty-learner
 Original license: https://github.com/RealKai42/qwerty-learner/blob/master/LICENSE
 
+2026-12-25 — Cimk3 (v1.3.0)
+Added an optional serif interface, local Source Serif 4 and fixed dictation slots.
+
 2026-12-25 — Cimk3 (v1.2.0)
 Added local CC0 typewriter sound effects, playback controls, speech ducking
 and keyboard shortcuts. See sounds/CREDITS.txt for individual sources and edits.
